@@ -3,7 +3,7 @@ package com.fontys.dimsumrestaurant.business.impl;
 import com.fontys.dimsumrestaurant.business.UserUseCase;
 import com.fontys.dimsumrestaurant.business.exception.BadRequestException;
 import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
-import com.fontys.dimsumrestaurant.configuration.security.token.AccessTokenDecoder;
+//import com.fontys.dimsumrestaurant.configuration.security.token.AccessTokenDecoder;
 import com.fontys.dimsumrestaurant.domain.UserRequest;
 import com.fontys.dimsumrestaurant.domain.UserResponse;
 import com.fontys.dimsumrestaurant.persistence.UserRepo;
@@ -23,8 +23,8 @@ import java.util.Set;
 @AllArgsConstructor
 public class UserUseCaseImpl implements UserUseCase {
     private final UserRepo userRepo;
-    private final PasswordEncoder passwordEncoder;
-    private final AccessTokenDecoder accessTokenDecoder;
+ //   private final PasswordEncoder passwordEncoder;
+ //   private final AccessTokenDecoder accessTokenDecoder;
     @Override
     public List<UserResponse> getAllUser() {
 try{
@@ -43,32 +43,32 @@ try{
     }
 
 
-    @Override
-    public UserResponse CreateUser(UserRequest request) {
+//    @Override
+//    public UserResponse CreateUser(UserRequest request) {
+//
+//        UserEntity savedEntity = saveNewUser(request);
+//        savedEntity.setUserRoles(Set.of(
+//                UserRoleEntity.builder()
+//                        .user(savedEntity)
+//                        .role(RoleEnum.CUSTOMER)
+//                        .build()));
+//
+//        userRepo.save(savedEntity);
+//        return UserConverter.convert(savedEntity);
+//    }
 
-        UserEntity savedEntity = saveNewUser(request);
-        savedEntity.setUserRoles(Set.of(
-                UserRoleEntity.builder()
-                        .user(savedEntity)
-                        .role(RoleEnum.CUSTOMER)
-                        .build()));
-
-        userRepo.save(savedEntity);
-        return UserConverter.convert(savedEntity);
-    }
-
-    private UserEntity saveNewUser(UserRequest request) {
-        String encodedPassword = passwordEncoder.encode(request.getPassword());
-
-        UserEntity entity = UserEntity.builder()
-                .email(request.getEmail())
-                .password(encodedPassword)
-                .name(request.getUserName())
-                .phonenumber(request.getPhoneNumber())
-                .addressid(request.getAddressID())
-                .build();
-        return entity;
-    }
+//    private UserEntity saveNewUser(UserRequest request) {
+//        String encodedPassword = passwordEncoder.encode(request.getPassword());
+//
+//        UserEntity entity = UserEntity.builder()
+//                .email(request.getEmail())
+//                .password(encodedPassword)
+//                .name(request.getUserName())
+//                .phonenumber(request.getPhoneNumber())
+//                .addressid(request.getAddressID())
+//                .build();
+//        return entity;
+//    }
 
     @Override
     public void DeleteUser(long id) {

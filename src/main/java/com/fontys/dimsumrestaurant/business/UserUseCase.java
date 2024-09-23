@@ -12,7 +12,7 @@ public interface UserUseCase {
 
     List<UserResponse> getAllUser();
     //create user
-    UserResponse CreateUser(UserRequest request);
+   // UserResponse CreateUser(UserRequest request);
 
     void DeleteUser(long id);
 

@@ -14,21 +14,19 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/User")
+@RequestMapping("/Users")
 @AllArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173/")
 public class UserController {
     private final UserUseCase userUseCase;
 
-    @PostMapping()
-    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
-        UserResponse response = userUseCase.CreateUser(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
+//    @PostMapping()
+//    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
+//        UserResponse response = userUseCase.CreateUser(request);
+//        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+//    }
 
 
     @GetMapping
-    @RolesAllowed({"ADMIN"})
     public ResponseEntity<List<UserResponse>> getAllUser(){
 
         return ResponseEntity.ok(userUseCase.getAllUser());
@@ -41,7 +39,6 @@ public class UserController {
     }
 
     @GetMapping("{id}")
-    @RolesAllowed({"ADMIN","CUSTOMER"})
     public ResponseEntity<UserResponse> getUserById(@PathVariable long id) {
         try {
             UserResponse userResponse = userUseCase.GetUserByID(id);
@@ -54,7 +51,6 @@ public class UserController {
     }
 
     @PatchMapping("/{userId}/address/{addressId}")
-    @RolesAllowed({"ADMIN", "CUSTOMER"})
     public ResponseEntity<UserResponse> updateUserAddressId(
             @PathVariable long userId,
             @PathVariable long addressId) {
