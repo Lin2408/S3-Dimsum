@@ -1,4 +1,4 @@
-package com.fontys.dimsumrestaurant.domain;
+package com.fontys.dimsumrestaurant.business.DTO;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

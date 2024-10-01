@@ -1,4 +1,4 @@
-package com.fontys.dimsumrestaurant.domain;
+package com.fontys.dimsumrestaurant.business.DTO;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,8 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class ItemResponse {
-    private Long itemId;
+public class ItemRequest {
     private String itemName;
     private String description;
     private double price;

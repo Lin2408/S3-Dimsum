@@ -1,8 +1,8 @@
 //package com.fontys.dimsumrestaurant.controller;
 //
 //import com.fontys.dimsumrestaurant.business.LoginUseCase;
-//import com.fontys.dimsumrestaurant.domain.LoginRequest;
-//import com.fontys.dimsumrestaurant.domain.LoginResponse;
+//import com.fontys.dimsumrestaurant.business.DTO.LoginRequest;
+//import com.fontys.dimsumrestaurant.business.DTO.LoginResponse;
 //import jakarta.validation.Valid;
 //import lombok.RequiredArgsConstructor;
 //import org.springframework.http.HttpStatus;

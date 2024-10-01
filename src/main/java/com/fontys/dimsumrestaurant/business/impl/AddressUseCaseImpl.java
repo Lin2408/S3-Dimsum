@@ -1,8 +1,9 @@
 package com.fontys.dimsumrestaurant.business.impl;
 
 import com.fontys.dimsumrestaurant.business.AddressUseCase;
+import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
+import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
 import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
-import com.fontys.dimsumrestaurant.domain.*;
 import com.fontys.dimsumrestaurant.persistence.AddressRepo;
 import com.fontys.dimsumrestaurant.persistence.entity.AddressEntity;
 import lombok.AllArgsConstructor;

@@ -1,10 +1,6 @@
 package com.fontys.dimsumrestaurant.business;
 
-import com.fontys.dimsumrestaurant.domain.UserRequest;
-import com.fontys.dimsumrestaurant.domain.UserResponse;
-
-import java.util.List;
-
+import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
 
 import java.util.List;
 

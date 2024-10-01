@@ -1,6 +1,5 @@
 package com.fontys.dimsumrestaurant.domain;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -8,11 +7,11 @@ import lombok.NoArgsConstructor;
 
 @Data
 @Builder
-@NoArgsConstructor
 @AllArgsConstructor
-public class LoginRequest {
-    @NotBlank
-    private String username;
-    @NotBlank
-    private String password;
+@NoArgsConstructor
+public class OrderItem {
+    private long orderitemID;
+    private long sushiID;
+    private long quantity;
+    private double subtotalprice;
 }

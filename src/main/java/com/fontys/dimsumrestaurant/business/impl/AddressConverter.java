@@ -1,7 +1,7 @@
 package com.fontys.dimsumrestaurant.business.impl;
 
 
-import com.fontys.dimsumrestaurant.domain.AddressResponse;
+import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
 import com.fontys.dimsumrestaurant.persistence.entity.AddressEntity;
 
 final class AddressConverter {

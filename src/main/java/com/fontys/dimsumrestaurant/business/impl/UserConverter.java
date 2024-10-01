@@ -1,6 +1,6 @@
 package com.fontys.dimsumrestaurant.business.impl;
 
-import com.fontys.dimsumrestaurant.domain.UserResponse;
+import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
 import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
 
 public class UserConverter {

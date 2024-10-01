@@ -2,24 +2,22 @@
 //
 //import com.fontys.dimsumrestaurant.business.LoginUseCase;
 //import com.fontys.dimsumrestaurant.business.exception.InvalidCredentialsException;
-//import com.fontys.dimsumrestaurant.configuration.security.token.AccessTokenEncoder;
-//import com.fontys.dimsumrestaurant.configuration.security.token.impl.AccessTokenImpl;
-//import com.fontys.dimsumrestaurant.domain.LoginRequest;
-//import com.fontys.dimsumrestaurant.domain.LoginResponse;
+////import com.fontys.dimsumrestaurant.configuration.security.token.AccessTokenEncoder;
+////import com.fontys.dimsumrestaurant.configuration.security.token.impl.AccessTokenImpl;
+//import com.fontys.dimsumrestaurant.business.DTO.LoginRequest;
+//import com.fontys.dimsumrestaurant.business.DTO.LoginResponse;
 //import com.fontys.dimsumrestaurant.persistence.UserRepo;
 //import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
 //import lombok.AllArgsConstructor;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+////import org.springframework.security.crypto.password.PasswordEncoder;
 //import org.springframework.stereotype.Service;
-//
-//import java.util.List;
 //
 //@Service
 //@AllArgsConstructor
 //public class LoginUseCaseImpl implements LoginUseCase {
 //    private final UserRepo userRepository;
-//    private final PasswordEncoder passwordEncoder;
-//    private final AccessTokenEncoder accessTokenEncoder;
+////    private final PasswordEncoder passwordEncoder;
+////    private final AccessTokenEncoder accessTokenEncoder;
 //
 //    @Override
 //    public LoginResponse login(LoginRequest loginRequest) {
@@ -37,18 +35,18 @@
 //    }
 //
 //    private boolean matchesPassword(String rawPassword, String encodedPassword) {
-//        //return false;
-//         return passwordEncoder.matches(rawPassword, encodedPassword);
+//        return false;
+//         //return passwordEncoder.matches(rawPassword, encodedPassword);
 //    }
 //
 //    private String generateAccessToken(UserEntity user) {
-//        Long userId = user.getId();
-//        List<String> roles = user.getUserRoles().stream()
-//                .map(userRole -> userRole.getRole().toString())
-//                .toList();
-//
-//        return accessTokenEncoder.encode(
-//                new AccessTokenImpl(user.getName(), userId, roles));
+////        Long userId = user.getId();
+////        List<String> roles = user.getUserRoles().stream()
+////                .map(userRole -> userRole.getRole().toString())
+////                .toList();
+////
+////        return accessTokenEncoder.encode(
+////                new AccessTokenImpl(user.getName(), userId, roles));
 //    }
 //
 //}

@@ -4,12 +4,9 @@ import com.fontys.dimsumrestaurant.business.UserUseCase;
 import com.fontys.dimsumrestaurant.business.exception.BadRequestException;
 import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
 //import com.fontys.dimsumrestaurant.configuration.security.token.AccessTokenDecoder;
-import com.fontys.dimsumrestaurant.domain.UserRequest;
-import com.fontys.dimsumrestaurant.domain.UserResponse;
+import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
 import com.fontys.dimsumrestaurant.persistence.UserRepo;
-import com.fontys.dimsumrestaurant.persistence.entity.RoleEnum;
 import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
-import com.fontys.dimsumrestaurant.persistence.entity.UserRoleEntity;
 import lombok.AllArgsConstructor;
 //import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -17,7 +14,6 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 @Service
 @AllArgsConstructor

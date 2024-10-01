@@ -1,4 +1,4 @@
-package com.fontys.dimsumrestaurant.domain;
+package com.fontys.dimsumrestaurant.business.DTO;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,10 +9,9 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class AddressResponse {
+public class UserResponse {
+    private String userName;
+    private String email;
+    private long phoneNumber;
     private long addressID;
-    private String postCode;
-    private String city;
-    private String streetName;
-    private long streetNumber;
 }

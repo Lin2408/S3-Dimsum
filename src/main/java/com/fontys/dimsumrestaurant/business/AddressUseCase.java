@@ -1,7 +1,7 @@
 package com.fontys.dimsumrestaurant.business;
 
-import com.fontys.dimsumrestaurant.domain.AddressRequest;
-import com.fontys.dimsumrestaurant.domain.AddressResponse;
+import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
+import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
 
 public interface AddressUseCase {
 

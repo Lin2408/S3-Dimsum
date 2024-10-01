@@ -2,9 +2,8 @@ package com.fontys.dimsumrestaurant.controller;
 
 import com.fontys.dimsumrestaurant.business.AddressUseCase;
 import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
-import com.fontys.dimsumrestaurant.domain.AddressRequest;
-import com.fontys.dimsumrestaurant.domain.AddressResponse;
-import jakarta.annotation.security.RolesAllowed;
+import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
+import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
