@@ -5,22 +5,26 @@ import com.fontys.dimsumrestaurant.business.exception.BadRequestException;
 import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
 //import com.fontys.dimsumrestaurant.configuration.security.token.AccessTokenDecoder;
 import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
+import com.fontys.dimsumrestaurant.business.DTO.UserRequest;
 import com.fontys.dimsumrestaurant.persistence.UserRepo;
+import com.fontys.dimsumrestaurant.persistence.entity.RoleEnum;
 import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
 import lombok.AllArgsConstructor;
 //import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import com.fontys.dimsumrestaurant.persistence.entity.UserRoleEntity;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 @AllArgsConstructor
 public class UserUseCaseImpl implements UserUseCase {
     private final UserRepo userRepo;
- //   private final PasswordEncoder passwordEncoder;
- //   private final AccessTokenDecoder accessTokenDecoder;
+//    private final PasswordEncoder passwordEncoder;
+
     @Override
     public List<UserResponse> getAllUser() {
 try{
@@ -41,18 +45,21 @@ try{
 
 //    @Override
 //    public UserResponse CreateUser(UserRequest request) {
-//
 //        UserEntity savedEntity = saveNewUser(request);
-//        savedEntity.setUserRoles(Set.of(
-//                UserRoleEntity.builder()
-//                        .user(savedEntity)
-//                        .role(RoleEnum.CUSTOMER)
-//                        .build()));
+//
+//        UserRoleEntity userRole = UserRoleEntity.builder()
+//                .user(savedEntity)
+//                .role(RoleEnum.CUSTOMER)
+//                .build();
+//
+//        savedEntity.setUserRoles(Set.of(userRole));
 //
 //        userRepo.save(savedEntity);
+//
 //        return UserConverter.convert(savedEntity);
 //    }
-
+//
+//
 //    private UserEntity saveNewUser(UserRequest request) {
 //        String encodedPassword = passwordEncoder.encode(request.getPassword());
 //
@@ -65,6 +72,7 @@ try{
 //                .build();
 //        return entity;
 //    }
+
 
     @Override
     public void DeleteUser(long id) {

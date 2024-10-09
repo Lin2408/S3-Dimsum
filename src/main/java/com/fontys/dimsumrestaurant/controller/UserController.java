@@ -1,9 +1,11 @@
 package com.fontys.dimsumrestaurant.controller;
 
 import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
+import com.fontys.dimsumrestaurant.business.DTO.UserRequest;
 import com.fontys.dimsumrestaurant.business.UserUseCase;
 import com.fontys.dimsumrestaurant.business.exception.BadRequestException;
 import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
