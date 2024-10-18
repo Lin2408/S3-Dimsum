@@ -31,7 +31,7 @@ public class ItemController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Void> deleteSushi(@PathVariable long id){
+    public ResponseEntity<Void> deleteItem(@PathVariable long id){
         itemUseCase.DeleteItem(id);
         return  ResponseEntity.noContent().build();
     }

@@ -8,6 +8,7 @@ variables:
 stages:
   - build
   - test
+  - sonar
 
 build:
   stage: build
@@ -18,3 +19,9 @@ test:
   stage: test
   script:
     - gradle test
+
+
+sonar:
+  stage: sonar
+  script:
+    - ./gradlew jacocoTestReport sonar

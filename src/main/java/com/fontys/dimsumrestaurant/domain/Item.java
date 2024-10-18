@@ -10,8 +10,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Item {
-    private long itemID;
+    private long itemId;
     private String itemName;
     private String description;
     private double price;
+    private Long categoryId;
 }

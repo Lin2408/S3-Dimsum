@@ -10,6 +10,7 @@ public class ItemConverter {
                 .itemName(item.getItemName())
                 .description(item.getDescription())
                 .price(item.getPrice())
+                .categoryId(item.getCategory().getId())
                 .build();
     }
 }

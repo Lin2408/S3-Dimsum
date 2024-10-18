@@ -6,9 +6,10 @@ import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
 import com.fontys.dimsumrestaurant.business.DTO.ItemResponse;
 import com.fontys.dimsumrestaurant.business.DTO.ItemRequest;
 import com.fontys.dimsumrestaurant.persistence.ItemRepo;
+import com.fontys.dimsumrestaurant.persistence.CategoryRepo;
 import com.fontys.dimsumrestaurant.persistence.entity.AddressEntity;
 import com.fontys.dimsumrestaurant.persistence.entity.ItemEntity;
-import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
+import com.fontys.dimsumrestaurant.persistence.entity.CategoryEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,14 +24,25 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 public class ItemUseCaseImpl implements ItemUseCase {
     private final ItemRepo itemRepo;
+    private final CategoryRepo categoryRepo;
 
     @Override
     public ItemResponse CreateItem(ItemRequest request) {
+        Optional<CategoryEntity> categoryOptional = categoryRepo.findById(request.getCategoryId());
+
+        if (categoryOptional.isEmpty()) {
+            throw new IllegalArgumentException("Category not found with id: " + request.getCategoryId());
+        }
+
+        CategoryEntity category = categoryOptional.get();
+
         ItemEntity entity = ItemEntity.builder()
                 .itemName(request.getItemName())
                 .description(request.getDescription())
                 .price(request.getPrice())
+                .category(category)
                 .build();
+
         itemRepo.save(entity);
 
         return ItemConverter.convert(entity);
