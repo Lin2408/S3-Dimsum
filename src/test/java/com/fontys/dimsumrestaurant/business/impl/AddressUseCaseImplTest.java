@@ -1,24 +1,123 @@
 package com.fontys.dimsumrestaurant.business.impl;
 
+import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
+import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
+import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
+import com.fontys.dimsumrestaurant.persistence.AddressRepo;
+import com.fontys.dimsumrestaurant.persistence.entity.AddressEntity;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 class AddressUseCaseImplTest {
 
-    @Test
-    void createAddress() {
+    @Mock
+    private AddressRepo addressRepo;
+
+    @InjectMocks
+    private AddressUseCaseImpl addressUseCase;
+
+    @BeforeEach
+    public void setup() {
+        MockitoAnnotations.openMocks(this);
     }
 
     @Test
-    void deleteAddress() {
+    public void testCreateAddress_Success() {
+        // Arrange
+        AddressRequest request = new AddressRequest("12345", "Sample City", "Sample Street", 1);
+        AddressEntity savedEntity = AddressEntity.builder()
+                .id(1L)
+                .postcode("12345")
+                .city("Sample City")
+                .streetname("Sample Street")
+                .streetnumber(1)
+                .build();
+
+        when(addressRepo.save(any(AddressEntity.class))).thenReturn(savedEntity);
+
+        // Act
+        AddressResponse response = addressUseCase.CreateAddress(request);
+
+        // Assert
+        assertEquals("12345", response.getPostCode());
+        assertEquals("Sample City", response.getCity());
+        assertEquals(1, response.getStreetNumber());
+        verify(addressRepo).save(any(AddressEntity.class));
     }
 
     @Test
-    void getAddressByID() {
+    public void testDeleteAddress_Success() {
+        // Arrange
+        long addressId = 1L;
+
+        // Act
+        addressUseCase.DeleteAddress(addressId);
+
+        // Assert
+        verify(addressRepo).deleteById(addressId);
     }
 
     @Test
-    void updateAddress() {
+    public void testGetAddressById_Success() {
+        // Arrange
+        long addressId = 1L;
+        AddressEntity addressEntity = AddressEntity.builder()
+                .id(addressId)
+                .postcode("12345")
+                .city("Sample City")
+                .streetname("Sample Street")
+                .streetnumber(1)
+                .build();
+
+        when(addressRepo.findById(addressId)).thenReturn(Optional.of(addressEntity));
+
+        // Act
+        AddressResponse response = addressUseCase.GetAddressByID(addressId);
+
+        // Assert
+        assertEquals("12345", response.getPostCode());
+        assertEquals("Sample City", response.getCity());
+        assertEquals("Sample Street", response.getStreetName());
+        assertEquals(1, response.getStreetNumber());
+        verify(addressRepo).findById(addressId);
     }
+
+
+    @Test
+    public void testUpdateAddress_Success() {
+        // Arrange
+        long addressId = 1L;
+        AddressRequest request = new AddressRequest("12345", "Updated City", "Updated Street", 2);
+        AddressEntity existingAddress = AddressEntity.builder()
+                .id(addressId)
+                .postcode("12345")
+                .city("Old City")
+                .streetname("Old Street")
+                .streetnumber(1)
+                .build();
+
+        when(addressRepo.findById(addressId)).thenReturn(Optional.of(existingAddress));
+        when(addressRepo.save(any(AddressEntity.class))).thenReturn(existingAddress);
+
+        // Act
+        AddressResponse response = addressUseCase.UpdateAddress(addressId, request);
+
+        // Assert
+        assertEquals("12345", response.getPostCode());
+        assertEquals("Updated City", response.getCity());
+        assertEquals("Updated Street", response.getStreetName());
+        assertEquals(2, response.getStreetNumber());
+        verify(addressRepo).findById(addressId);
+        verify(addressRepo).save(existingAddress);
+    }
+
 }

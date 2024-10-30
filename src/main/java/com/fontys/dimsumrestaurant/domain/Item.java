@@ -14,5 +14,5 @@ public class Item {
     private String itemName;
     private String description;
     private double price;
-    private Long categoryId;
+    private Category category;
 }

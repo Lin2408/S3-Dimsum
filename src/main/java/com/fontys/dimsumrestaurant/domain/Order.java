@@ -15,7 +15,7 @@ import java.util.List;
 
 public class Order {
     private long orderID;
-    private long userID;
+    private User user;
     private List<OrderItem> items;
     private double totalPrice;
     private Status status;

@@ -24,6 +24,8 @@ public class CategoryUseCaseImpl implements CategoryUseCase {
                 .build();
         categoryRepo.save(entity);
 
+        System.out.println("Created CategoryEntity with ID: " + entity.getId());
+
         return CategoryConverter.convert(entity);
     }
 

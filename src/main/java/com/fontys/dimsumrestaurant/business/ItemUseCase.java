@@ -14,4 +14,6 @@ public interface ItemUseCase {
     void DeleteItem(long id);
 
     List<ItemResponse> searchByName(String name);
+
+    ItemResponse updateItem(long id, ItemRequest request);
 }

@@ -85,4 +85,29 @@ public class ItemUseCaseImpl implements ItemUseCase {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public ItemResponse updateItem(long id, ItemRequest request) {
+        Optional<ItemEntity> itemOptional = itemRepo.findById(id);
+
+        if (itemOptional.isEmpty()) {
+            throw new UserNotFoundException("Item not found with ID: " + id);
+        }
+
+        ItemEntity itemEntity = itemOptional.get();
+
+        itemEntity.setItemName(request.getItemName());
+        itemEntity.setDescription(request.getDescription());
+        itemEntity.setPrice(request.getPrice());
+
+        if (request.getCategoryId() != null) {
+            Optional<CategoryEntity> categoryOptional = categoryRepo.findById(request.getCategoryId());
+            if (categoryOptional.isPresent()) {
+                itemEntity.setCategory(categoryOptional.get());
+            }
+        }
+
+        itemRepo.save(itemEntity);
+        return ItemConverter.convert(itemEntity);
+    }
+
 }

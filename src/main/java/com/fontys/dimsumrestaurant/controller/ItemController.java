@@ -41,4 +41,10 @@ public class ItemController {
         List<ItemResponse> result = itemUseCase.searchByName(name);
         return ResponseEntity.ok(result);
     }
+
+    @PutMapping("{id}")
+    public ResponseEntity<ItemResponse> updateItem(@PathVariable long id, @RequestBody @Valid ItemRequest request) {
+        ItemResponse response = itemUseCase.updateItem(id, request);
+        return ResponseEntity.ok(response);
+    }
 }

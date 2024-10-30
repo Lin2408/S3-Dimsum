@@ -8,10 +8,10 @@ plugins {
 
 sonar {
     properties {
-        property "sonar.projectKey", "DimSum"
-        property "sonar.projectName", "DimSum"
+        property "sonar.projectKey", "S3-Dimsum"
+        property "sonar.projectName", "S3-Dimsum"
         property "sonar.host.url", "http://localhost:9000"
-        property "sonar.token", "sqp_98e94a20cf48f2df10f2e130cfc89d369620167a"
+        property "sonar.token", "sqp_58fd4dd86c965c2d5d9f0874b47acf49ee72b8fe"
         property "sonar.qualitygate.wait", true
     }
 }

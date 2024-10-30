@@ -3,6 +3,8 @@ package com.fontys.dimsumrestaurant.business.impl;
 import com.fontys.dimsumrestaurant.business.DTO.CategoryResponse;
 import com.fontys.dimsumrestaurant.persistence.entity.CategoryEntity;
 import com.fontys.dimsumrestaurant.business.DTO.ItemResponse;
+import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class CategoryConverter {
@@ -10,7 +12,9 @@ public class CategoryConverter {
         return CategoryResponse.builder()
                 .categoryId(categoryEntity.getId())
                 .categoryName(categoryEntity.getCategoryName())
-                .items(categoryEntity.getItems().stream()
+                .items(Optional.ofNullable(categoryEntity.getItems())
+                        .orElse(List.of())
+                        .stream()
                         .map(ItemConverter::convert)
                         .collect(Collectors.toList()))
                 .build();
