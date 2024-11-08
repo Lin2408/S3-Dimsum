@@ -22,8 +22,8 @@ public class OrderItemEntity {
     @JoinColumn(name = "item_id", nullable = false)
     private ItemEntity item;
 
-    @ManyToOne // This establishes the many-to-one relationship with OrderEntity
-    @JoinColumn(name = "order_id", nullable = false) // This column will hold the foreign key to OrderEntity
+    @ManyToOne
+    @JoinColumn(name = "order_id", nullable = false)
     private OrderEntity order;
 
     @Column(name = "quantity")
