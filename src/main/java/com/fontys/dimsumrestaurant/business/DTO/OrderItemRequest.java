@@ -7,8 +7,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import com.fontys.dimsumrestaurant.domain.Item;
-
 @Data
 @Builder
 @AllArgsConstructor

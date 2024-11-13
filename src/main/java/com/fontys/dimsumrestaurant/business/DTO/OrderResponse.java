@@ -1,6 +1,5 @@
 package com.fontys.dimsumrestaurant.business.DTO;
 
-import com.fontys.dimsumrestaurant.domain.User;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
