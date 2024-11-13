@@ -15,8 +15,8 @@ sonar {
         property "sonar.host.url", "http://localhost:9000"
         property "sonar.token", "sqp_58fd4dd86c965c2d5d9f0874b47acf49ee72b8fe"
         property "sonar.qualitygate.wait", true
-        property "sonar.coverage.exclusions", "s3-dimsum/src/main/java/com/fontys/dimsumrestaurant/business/DTO/**"
-        property "sonar.coverage.exclusions", "s3-dimsum/src/main/java/com/fontys/dimsumrestaurant/controller/**"
+//        property "sonar.coverage.exclusions", "s3-dimsum/src/main/java/com/fontys/dimsumrestaurant/business/DTO/**"
+//        property "sonar.coverage.exclusions", "s3-dimsum/src/main/java/com/fontys/dimsumrestaurant/controller/**"
     }
 }
 
