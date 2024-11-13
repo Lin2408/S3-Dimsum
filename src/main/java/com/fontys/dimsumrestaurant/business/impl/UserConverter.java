@@ -11,7 +11,6 @@ public class UserConverter {
                 .phoneNumber(user.getPhonenumber())
                 .addressID((user.getAddressid()))
                 .build();
-
     }
 
     public UserResponse convertTest(UserEntity user){

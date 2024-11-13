@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class OrderItem {
     private long orderitemID;
-    private long sushiID;
+    private Item item;
     private long quantity;
     private double subtotalprice;
 }
