@@ -19,11 +19,11 @@ import java.util.List;
 public class UserController {
     private final UserUseCase userUseCase;
 
-//    @PostMapping()
-//    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
-//        UserResponse response = userUseCase.CreateUser(request);
-//        return ResponseEntity.status(HttpStatus.CREATED).body(response);
-//    }
+    @PostMapping()
+    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
+        UserResponse response = userUseCase.CreateUser(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
 
 
     @GetMapping
@@ -50,17 +50,17 @@ public class UserController {
         }
     }
 
-    @PatchMapping("/{userId}/address/{addressId}")
-    public ResponseEntity<UserResponse> updateUserAddressId(
-            @PathVariable long userId,
-            @PathVariable long addressId) {
-        try {
-            UserResponse updatedUser = userUseCase.updateUserAddressId(userId, addressId);
-            return ResponseEntity.ok(updatedUser);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.notFound().build();
-        }
-    }
+//    @PatchMapping("/{userId}/address/{addressId}")
+//    public ResponseEntity<UserResponse> updateUserAddressId(
+//            @PathVariable long userId,
+//            @PathVariable long addressId) {
+//        try {
+//            UserResponse updatedUser = userUseCase.updateUserAddressId(userId, addressId);
+//            return ResponseEntity.ok(updatedUser);
+//        } catch (IllegalArgumentException e) {
+//            return ResponseEntity.notFound().build();
+//        }
+//    }
 
 
 

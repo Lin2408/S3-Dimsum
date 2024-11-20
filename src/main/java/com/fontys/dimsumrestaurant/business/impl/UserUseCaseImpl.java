@@ -3,16 +3,17 @@ package com.fontys.dimsumrestaurant.business.impl;
 import com.fontys.dimsumrestaurant.business.UserUseCase;
 import com.fontys.dimsumrestaurant.business.exception.BadRequestException;
 import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
-//import com.fontys.dimsumrestaurant.configuration.security.token.AccessTokenDecoder;
 import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
 import com.fontys.dimsumrestaurant.business.DTO.UserRequest;
+import com.fontys.dimsumrestaurant.persistence.AddressRepo;
 import com.fontys.dimsumrestaurant.persistence.UserRepo;
 import com.fontys.dimsumrestaurant.persistence.entity.RoleEnum;
 import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
 import lombok.AllArgsConstructor;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.fontys.dimsumrestaurant.persistence.entity.UserRoleEntity;
+import com.fontys.dimsumrestaurant.persistence.entity.AddressEntity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +24,8 @@ import java.util.Set;
 @AllArgsConstructor
 public class UserUseCaseImpl implements UserUseCase {
     private final UserRepo userRepo;
-//    private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
+    private final AddressRepo addressRepo;
 
     @Override
     public List<UserResponse> getAllUser() {
@@ -43,35 +45,39 @@ try{
     }
 
 
-//    @Override
-//    public UserResponse CreateUser(UserRequest request) {
-//        UserEntity savedEntity = saveNewUser(request);
-//
-//        UserRoleEntity userRole = UserRoleEntity.builder()
-//                .user(savedEntity)
-//                .role(RoleEnum.CUSTOMER)
-//                .build();
-//
-//        savedEntity.setUserRoles(Set.of(userRole));
-//
-//        userRepo.save(savedEntity);
-//
-//        return UserConverter.convert(savedEntity);
-//    }
-//
-//
-//    private UserEntity saveNewUser(UserRequest request) {
-//        String encodedPassword = passwordEncoder.encode(request.getPassword());
-//
-//        UserEntity entity = UserEntity.builder()
-//                .email(request.getEmail())
-//                .password(encodedPassword)
-//                .name(request.getUserName())
-//                .phonenumber(request.getPhoneNumber())
-//                .addressid(request.getAddressID())
-//                .build();
-//        return entity;
-//    }
+    @Override
+    public UserResponse CreateUser(UserRequest request) {
+        UserEntity savedEntity = saveNewUser(request);
+
+        UserRoleEntity userRole = UserRoleEntity.builder()
+                .user(savedEntity)
+                .role(RoleEnum.CUSTOMER)
+                .build();
+
+        savedEntity.setUserRoles(Set.of(userRole));
+
+        userRepo.save(savedEntity);
+
+        return UserConverter.convert(savedEntity);
+    }
+
+
+    private UserEntity saveNewUser(UserRequest request) {
+        String encodedPassword = passwordEncoder.encode(request.getPassword());
+
+        AddressEntity addressEntity = addressRepo.findById(request.getAddressID())
+                .orElseThrow(() -> new RuntimeException("Address not found"));
+
+
+        UserEntity entity = UserEntity.builder()
+                .email(request.getEmail())
+                .password(encodedPassword)
+                .name(request.getUserName())
+                .phonenumber(request.getPhoneNumber())
+                .addressEntity(addressEntity)
+                .build();
+        return entity;
+    }
 
 
     @Override
@@ -95,17 +101,17 @@ try{
         }
     }
 
-    @Override
-    public UserResponse updateUserAddressId(long userid, long addressid) {
-        System.out.println("Updating address for user with ID: " + userid);
-
-        UserEntity existingUser = userRepo.findById(userid)
-                .orElseThrow(() -> new IllegalArgumentException("user not found with id: " + userid));
-
-        existingUser.setAddressid(addressid);
-
-        userRepo.save(existingUser);
-
-        return UserConverter.convert(existingUser);
-    }
+//    @Override
+//    public UserResponse updateUserAddressId(long userid, long addressid) {
+//        System.out.println("Updating address for user with ID: " + userid);
+//
+//        UserEntity existingUser = userRepo.findById(userid)
+//                .orElseThrow(() -> new IllegalArgumentException("user not found with id: " + userid));
+//
+//        existingUser.setAddressid(addressid);
+//
+//        userRepo.save(existingUser);
+//
+//        return UserConverter.convert(existingUser);
+//    }
 }

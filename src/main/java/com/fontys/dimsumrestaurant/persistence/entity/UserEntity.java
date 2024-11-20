@@ -36,8 +36,9 @@ public class UserEntity {
     @Column(name = "phonenumber")
     private long phonenumber;
 
-    @Column(name = "addressID")
-    private long addressid;
+    @ManyToOne
+    @JoinColumn(name = "address_id", referencedColumnName = "id")
+    private AddressEntity addressEntity;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")

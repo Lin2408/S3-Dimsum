@@ -26,10 +26,6 @@ public class UserRequest {
     @NotBlank(message = "Password is required")
     private String password;
 
-    @Pattern(
-            regexp = "^[0-9]{6,15}$",
-            message = "Phone number must be between 6 and 15 digits"
-    )
     private long phoneNumber;
 
 

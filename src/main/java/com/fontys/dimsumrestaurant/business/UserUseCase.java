@@ -9,13 +9,13 @@ public interface UserUseCase {
 
     List<UserResponse> getAllUser();
 
-//    UserResponse CreateUser(UserRequest request);
+    UserResponse CreateUser(UserRequest request);
 
     void DeleteUser(long id);
 
     UserResponse GetUserByID(long id);
 
-    UserResponse updateUserAddressId(long userid, long addressid);
+//    UserResponse updateUserAddressId(long userid, long addressid);
 
 
 }
