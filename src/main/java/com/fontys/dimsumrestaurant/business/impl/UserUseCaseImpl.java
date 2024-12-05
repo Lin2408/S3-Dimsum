@@ -29,17 +29,17 @@ public class UserUseCaseImpl implements UserUseCase {
 
     @Override
     public List<UserResponse> getAllUser() {
-try{
-    List<UserResponse> result = new ArrayList<>();
-    List<UserEntity> queryResult = userRepo.findAll();
+        try {
+            List<UserResponse> result = new ArrayList<>();
+            List<UserEntity> queryResult = userRepo.findAll();
 
-    queryResult.forEach(i ->{
-        result.add(UserConverter.convert(i));
-    });
-    return result;
-} catch(BadRequestException e) {
-    throw new BadRequestException("Request fail");
-}
+            queryResult.forEach(i -> {
+                result.add(UserConverter.convert(i));
+            });
+            return result;
+        } catch (BadRequestException e) {
+            throw new BadRequestException("Request fail");
+        }
 
 
     }
@@ -100,18 +100,4 @@ try{
             throw new BadRequestException("Request fail");
         }
     }
-
-//    @Override
-//    public UserResponse updateUserAddressId(long userid, long addressid) {
-//        System.out.println("Updating address for user with ID: " + userid);
-//
-//        UserEntity existingUser = userRepo.findById(userid)
-//                .orElseThrow(() -> new IllegalArgumentException("user not found with id: " + userid));
-//
-//        existingUser.setAddressid(addressid);
-//
-//        userRepo.save(existingUser);
-//
-//        return UserConverter.convert(existingUser);
-//    }
 }
