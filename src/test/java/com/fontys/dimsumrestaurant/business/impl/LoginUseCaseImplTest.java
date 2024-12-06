@@ -45,7 +45,7 @@ class LoginUseCaseImplTest {
 
         // Act & Assert
         InvalidCredentialsException exception = assertThrows(InvalidCredentialsException.class, () -> loginUseCase.login(loginRequest));
-        assertEquals("400 BAD_REQUEST \"INVALID_CREDENTIALS\"", exception.getMessage());  // Expecting the full error message
+        assertEquals("400 BAD_REQUEST \"INVALID_CREDENTIALS\"", exception.getMessage());
     }
 
 
@@ -80,15 +80,14 @@ class LoginUseCaseImplTest {
         userEntity.setName("username");
         userEntity.setPassword("encodedPassword");
 
-        // Initialize roles to prevent NullPointerException
         UserRoleEntity userRoleEntity = UserRoleEntity.builder()
                 .role(RoleEnum.CUSTOMER)
                 .build();
-        userEntity.setUserRoles(Set.of(userRoleEntity)); // Set roles to a valid non-null Set
+        userEntity.setUserRoles(Set.of(userRoleEntity));
 
         // Mock behavior
         when(userRepository.findByName("username")).thenReturn(userEntity);
-        when(passwordEncoder.matches("password", "encodedPassword")).thenReturn(true);  // Password matches
+        when(passwordEncoder.matches("password", "encodedPassword")).thenReturn(true);
 
         // Mock token generation
         String expectedToken = "mockedAccessToken";
@@ -98,10 +97,9 @@ class LoginUseCaseImplTest {
         LoginResponse loginResponse = loginUseCase.login(loginRequest);
 
         // Assert
-        assertNotNull(loginResponse);  // Check that the login response is not null
-        assertEquals(expectedToken, loginResponse.getAccessToken());  // Ensure the correct token is returned
+        assertNotNull(loginResponse);
+        assertEquals(expectedToken, loginResponse.getAccessToken());
 
-        // Verify that the mocks were used correctly
         verify(userRepository, times(1)).findByName("username");
         verify(passwordEncoder, times(1)).matches("password", "encodedPassword");
         verify(accessTokenEncoder, times(1)).encode(any(AccessTokenImpl.class));

@@ -133,13 +133,10 @@ class UserUseCaseImplTest {
 
     @Test
     void testGetUserByID_UserNotFound() {
-        // Arrange: Mock the repository to return Optional.empty()
         when(userRepo.findById(1L)).thenReturn(Optional.empty());
 
-        // Act & Assert: Verify that UserNotFoundException is thrown with the correct message
         UserNotFoundException exception = assertThrows(UserNotFoundException.class, () -> userUseCase.GetUserByID(1L));
 
-        // Assert that the exception message matches the expected message
         assertEquals("404 NOT_FOUND \"User not found with ID: 1\"", exception.getMessage());
     }
 }
