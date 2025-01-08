@@ -65,19 +65,23 @@ public class UserUseCaseImpl implements UserUseCase {
     private UserEntity saveNewUser(UserRequest request) {
         String encodedPassword = passwordEncoder.encode(request.getPassword());
 
-        AddressEntity addressEntity = addressRepo.findById(request.getAddressID())
-                .orElseThrow(() -> new RuntimeException("Address not found"));
-
+        AddressEntity addressEntity = null;
+        if (request.getAddressID() != 0) {
+            addressEntity = addressRepo.findById(request.getAddressID())
+                    .orElseThrow(() -> new RuntimeException("Address not found"));
+        }
 
         UserEntity entity = UserEntity.builder()
                 .email(request.getEmail())
                 .password(encodedPassword)
                 .name(request.getUserName())
                 .phonenumber(request.getPhoneNumber())
-                .addressEntity(addressEntity)
+                .addressEntity(addressEntity)  // Can be null if no addressID is provided
                 .build();
+
         return entity;
     }
+
 
 
     @Override

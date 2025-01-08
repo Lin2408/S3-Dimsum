@@ -1,7 +1,6 @@
 package com.fontys.dimsumrestaurant.business.impl;
 
 import com.fontys.dimsumrestaurant.business.OrderUseCase;
-import com.fontys.dimsumrestaurant.domain.OrderItem;
 import com.fontys.dimsumrestaurant.business.DTO.OrderRequest;
 import com.fontys.dimsumrestaurant.business.DTO.OrderResponse;
 import com.fontys.dimsumrestaurant.domain.Status;
@@ -14,9 +13,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
