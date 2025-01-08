@@ -11,10 +11,10 @@ import java.util.Date;
 import java.util.List;
 
 public interface OrderRepo extends JpaRepository<OrderEntity, Long> {
-//    List<OrderEntity> findByuserid(long userid);
-//    OrderEntity findByuseridAndStatus(long userid, Status UNPAID);
-//
-//    @Query("SELECT SUM(o.totalPrice) FROM OrderEntity o WHERE o.orderDate >= :startDate AND o.orderDate <= :endDate")
-//    BigDecimal getTotalSalesInDateRange(@Param("startDate") Date startDate, @Param("endDate") Date endDate);
+    List<OrderEntity> findByuser_Id(long userid);
+    @Query("SELECT SUM(o.totalPrice) FROM OrderEntity o WHERE o.orderDate >= :startDate AND o.orderDate <= :endDate")
+    BigDecimal getTotalSalesInDateRange(@Param("startDate") Date startDate, @Param("endDate") Date endDate);
+
+
 
 }

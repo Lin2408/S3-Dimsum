@@ -1,5 +1,7 @@
 package com.fontys.dimsumrestaurant.persistence.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -21,10 +23,18 @@ public class CategoryEntity {
     @Column(name = "id")
     private long id;
 
-    @NotBlank(message = "Category name is required")
     @Column(name = "category_name", nullable = false)
     private String categoryName;
 
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<ItemEntity> items;
+
+    @Override
+    public String toString() {
+        return "CategoryEntity{" +
+                "id=" + id +
+                ", categoryName='" + categoryName + '\'' +
+                '}';
+    }
 }

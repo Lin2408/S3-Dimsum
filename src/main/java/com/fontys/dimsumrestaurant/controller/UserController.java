@@ -50,18 +50,6 @@ public class UserController {
         }
     }
 
-//    @PatchMapping("/{userId}/address/{addressId}")
-//    public ResponseEntity<UserResponse> updateUserAddressId(
-//            @PathVariable long userId,
-//            @PathVariable long addressId) {
-//        try {
-//            UserResponse updatedUser = userUseCase.updateUserAddressId(userId, addressId);
-//            return ResponseEntity.ok(updatedUser);
-//        } catch (IllegalArgumentException e) {
-//            return ResponseEntity.notFound().build();
-//        }
-//    }
-
 
 
 }

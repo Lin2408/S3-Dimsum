@@ -1,79 +1,110 @@
-//package com.fontys.dimsumrestaurant.controller;
-//
-//import com.fontys.dimsumrestaurant.business.AddressUseCase;
-//import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
-//import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
-//import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
-//import org.junit.jupiter.api.Test;
-//import org.junit.jupiter.api.extension.ExtendWith;
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-//import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-//import org.springframework.boot.test.mock.mockito.MockBean;
-//import org.springframework.security.test.context.support.WithMockUser;
-//import org.springframework.test.context.junit.jupiter.SpringExtension;
-//import org.springframework.test.web.servlet.MockMvc;
-//
-//import static org.mockito.Mockito.*;
-//import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
-//import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-//import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-//import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-//
-//@ExtendWith(SpringExtension.class)
-//@WebMvcTest(AddressController.class)
-//@AutoConfigureMockMvc(addFilters = false)
-//@WithMockUser(username = "user", roles = {"Admin"})
-//class AddressControllerTest {
-//
-//    @Autowired
-//    private MockMvc mockMvc;
-//
-//    @MockBean
-//    private AddressUseCase addressUseCaseMock;
-//
+package com.fontys.dimsumrestaurant.controller;
+
+import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
+import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
+import com.fontys.dimsumrestaurant.business.impl.AddressUseCaseImpl;
+import com.fontys.dimsumrestaurant.configuration.token.impl.AccessTokenEncoderDecoderImpl;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.mockito.Mockito.*;
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@ExtendWith(SpringExtension.class)
+//@ContextConfiguration(classes = {AccessTokenEncoderDecoderImpl.class})
+@WebMvcTest(AddressController.class)
+//@Import(AddressController.class)
+@Import({AccessTokenEncoderDecoderImpl.class})
+class AddressControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private AddressUseCaseImpl addressUseCaseMock;
+
+    @WithMockUser(username = "testUser", roles = {"CUSTOMER"})
+    @Test
+    void createAddress_shouldCreateAndReturn201_WhenRequestValid() throws Exception {
+        AddressResponse mockedAddressResponse = AddressResponse.builder()
+                .addressID(1L)
+                .postCode("12345AB")
+                .city("Amsterdam")
+                .streetName("Main Street")
+                .streetNumber(10)
+                .build();
+
+        when(addressUseCaseMock.CreateAddress(any(AddressRequest.class)))
+                .thenReturn(mockedAddressResponse);
+
+        mockMvc.perform(post("/Address")
+                        .with(csrf())
+                        .contentType(APPLICATION_JSON_VALUE)
+                        .content("""
+                        {
+                          "postCode": "12345AB",
+                          "city": "Amsterdam",
+                          "streetName": "Main Street",
+                          "streetNumber": 10
+                        }
+                        """))
+                .andDo(print())
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Content-Type", APPLICATION_JSON_VALUE))
+                .andExpect(jsonPath("$.postCode").value("12345AB"))
+                .andExpect(jsonPath("$.city").value("Amsterdam"))
+                .andExpect(jsonPath("$.streetName").value("Main Street"))
+                .andExpect(jsonPath("$.streetNumber").value(10))
+                .andExpect(jsonPath("$.addressID").exists());
+
+        verify(addressUseCaseMock).CreateAddress(any(AddressRequest.class));
+    }
+
+
+//    @WithMockUser(username = "testUser", roles = {"CUSTOMER"})
 //    @Test
-//    void createAddress_shouldCreateAndReturn201_WhenRequestValid() throws Exception {
-//        AddressRequest expectedRequest = AddressRequest.builder()
-//                .postCode("12345")
-//                .city("Amsterdam")
-//                .streetName("Main Street")
-//                .streetNumber(10L)
-//                .build();
-//
-//        AddressResponse expectedResponse = AddressResponse.builder()
-//                .addressID(1L)
-//                .postCode("12345")
-//                .city("Amsterdam")
-//                .streetName("Main Street")
-//                .streetNumber(10L)
-//                .build();
-//
-//        when(addressUseCaseMock.CreateAddress(expectedRequest)).thenReturn(expectedResponse);
-//
+//    void createAddress_shouldReturnBadRequest_WhenPostCodeIsEmpty() throws Exception {
+//        // Invalid input: Empty postCode
 //        mockMvc.perform(post("/Address")
+//                        .with(csrf()) // Ensure CSRF token is included
 //                        .contentType(APPLICATION_JSON_VALUE)
 //                        .content("""
-//                        {
-//                          "postCode": "12345",
-//                          "city": "Amsterdam",
-//                          "streetName": "Main Street",
-//                          "streetNumber": 10
-//                        }
-//                        """))
+//                    {
+//                      "postCode": "",
+//                      "city": "Amsterdam",
+//                      "streetName": "Main Street",
+//                      "streetNumber": 10
+//                    }
+//                    """))
 //                .andDo(print())
-//                .andExpect(status().isCreated())
-//                .andExpect(content().json("""
-//                        {
-//                          "addressID": 1,
-//                          "postCode": "12345",
-//                          "city": "Amsterdam",
-//                          "streetName": "Main Street",
-//                          "streetNumber": 10
-//                        }
-//                        """));
-//
-//        verify(addressUseCaseMock).CreateAddress(expectedRequest);
+//                .andExpect(status().isBadRequest())
+//                .andExpect(header().string("Content-Type", "application/json"))
+//                // Validate the error message for the empty postCode
+//                .andExpect(jsonPath("$[0].field").value("postCode"))
+//                .andExpect(jsonPath("$[0].error").value("Post code is required"));
 //    }
-//
-//}
+
+
+
+
+
+
+
+
+
+
+
+
+}

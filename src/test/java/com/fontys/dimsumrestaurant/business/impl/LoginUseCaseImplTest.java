@@ -63,7 +63,6 @@ class LoginUseCaseImplTest {
         // Act & Assert
         InvalidCredentialsException exception = assertThrows(InvalidCredentialsException.class, () -> loginUseCase.login(loginRequest));
 
-        // Assert the full error message including the HTTP status
         assertEquals("400 BAD_REQUEST \"INVALID_CREDENTIALS\"", exception.getMessage());
     }
 

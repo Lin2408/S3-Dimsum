@@ -16,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 
 public class OrderRequest {
-    private User user;
+    private long userId;
     private List<OrderItemRequest> items;
     private double totalPrice;
     private Status status;

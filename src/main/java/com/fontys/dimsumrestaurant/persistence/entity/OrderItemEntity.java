@@ -22,9 +22,9 @@ public class OrderItemEntity {
     @JoinColumn(name = "item_id", nullable = false)
     private ItemEntity item;
 
-    @ManyToOne
-    @JoinColumn(name = "order_id", nullable = false)
-    private OrderEntity order;
+//    @ManyToOne
+//    @JoinColumn(name = "order_id", nullable = false)
+//    private OrderEntity order;
 
     @Column(name = "quantity")
     private int quantity;

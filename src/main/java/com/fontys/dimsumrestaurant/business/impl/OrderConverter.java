@@ -14,7 +14,10 @@ public class OrderConverter {
         UserResponse userResponse = UserConverter.convert(order.getUser());
 
         List<OrderItemResponse> orderItems = order.getOrderItems().stream()
-                .map(OrderItemConverter::convertToResponse)
+                .map(orderItem -> {
+                    System.out.println("Converting OrderItemEntity: " + orderItem);
+                    return OrderItemConverter.convertToResponse(orderItem);
+                })
                 .collect(Collectors.toList());
 
         return OrderResponse.builder()

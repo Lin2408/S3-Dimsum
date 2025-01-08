@@ -41,6 +41,7 @@ public class WebSecurityConfig {
                                         .requestMatchers(mvc.pattern(HttpMethod.POST, "/Users")).permitAll()
                                         .requestMatchers(mvc.pattern(HttpMethod.GET, "/Users")).permitAll()
                                         .requestMatchers(mvc.pattern(HttpMethod.POST, "/usertokens")).permitAll()
+                                        .requestMatchers(mvc.pattern(HttpMethod.GET, "/ws/**")).permitAll()
                                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(configure -> configure.authenticationEntryPoint(authenticationEntryPoint))
@@ -53,7 +54,7 @@ public class WebSecurityConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                        .allowedOrigins("http://localhost:5173","http://localhost:8080")
+                        .allowedOrigins("http://localhost:5173","http://localhost:8081")
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS","PATCH")
                         .allowedHeaders("*")
                         .allowCredentials(true);

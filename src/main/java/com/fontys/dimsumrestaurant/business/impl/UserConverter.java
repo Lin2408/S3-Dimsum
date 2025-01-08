@@ -6,25 +6,11 @@ import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
 public class UserConverter {
     public static UserResponse convert(UserEntity user){
 
-//        Set<RoleEnum> roles = user.getUserRoles().stream()
-//                .map(UserRoleEntity::getRole)
-//                .collect(Collectors.toSet());
         return UserResponse.builder()
                 .userName(user.getName())
                 .email(user.getEmail())
                 .phoneNumber(user.getPhonenumber())
-                .address(AddressConverter.convert(user.getAddressEntity()))
-//                .roles(roles)
+                .address(user.getAddressEntity() != null ? AddressConverter.convert(user.getAddressEntity()) : null)
                 .build();
-    }
-
-    public UserResponse convertTest(UserEntity user){
-        return UserResponse.builder()
-                .userName(user.getName())
-                .email(user.getEmail())
-                .phoneNumber(user.getPhonenumber())
-                .address(AddressConverter.convert(user.getAddressEntity()))
-                .build();
-
     }
 }
