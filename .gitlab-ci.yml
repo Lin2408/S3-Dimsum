@@ -37,8 +37,6 @@ sonar:
 #    - docker rm --force net=docker_demo_network_staging
 #    - docker run -d --name net=docker_demo_network_staging -p 8090:8080 dim-sum-restaurant-backend:latest
 
-
-
 deploy:
   stage: deploy
   script:
@@ -49,5 +47,4 @@ deploy:
     - docker build -t dim-sum-restaurant-backend .
     - docker start net=docker_demo_network_staging
     - docker run -d -p 8090:8080 --net=docker_demo_network_staging --env spring_profiles_active=staging --name=dim-sum-restaurant-backend dim-sum-restaurant-backend
-
 
