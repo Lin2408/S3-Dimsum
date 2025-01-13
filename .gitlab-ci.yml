@@ -33,6 +33,6 @@ deploy:
   script:
     - ./gradlew assemble
     - docker build -t dim-sum-restaurant-backend:latest .
-    - docker stop dim-sum-restaurant-backend-staging
-    - docker rm --force dim-sum-restaurant-backend-staging
-    - docker run -d --name dim-sum-restaurant-backend-staging -p 8090:8080 dim-sum-restaurant-backend:latest
+    - docker stop net=docker_demo_network_staging
+    - docker rm --force net=docker_demo_network_staging
+    - docker run -d --name net=docker_demo_network_staging -p 8090:8080 dim-sum-restaurant-backend:latest
