@@ -4,12 +4,13 @@ import com.fontys.dimsumrestaurant.business.AddressUseCase;
 import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
 import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
 import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
+import com.fontys.dimsumrestaurant.business.exception.UnauthorizedAccessException;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import jakarta.annotation.security.RolesAllowed;
 
 @RestController
 @RequestMapping("/Address")
@@ -19,21 +20,18 @@ public class AddressController {
 
 
     @PostMapping()
-    @RolesAllowed({"ADMIN","CUSTOMER"})
     public ResponseEntity<AddressResponse> createAddress(@RequestBody @Valid AddressRequest request) {
         AddressResponse response = addressUseCase.CreateAddress(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @DeleteMapping("{id}")
-    @RolesAllowed({"ADMIN","CUSTOMER"})
     public ResponseEntity<Void> deleteAddress(@PathVariable long id){
         addressUseCase.DeleteAddress(id);
         return  ResponseEntity.noContent().build();
     }
 
     @GetMapping("{id}")
-    @RolesAllowed({"ADMIN","CUSTOMER"})
     public ResponseEntity<AddressResponse> getAddressById(@PathVariable long id) {
         try {
             AddressResponse addressResponse = addressUseCase.GetAddressByID(id);
@@ -43,17 +41,20 @@ public class AddressController {
         }
     }
 
-    @PutMapping("/Update/{id}")
-    @RolesAllowed({"ADMIN","CUSTOMER"})
+    @PutMapping("/{id}")
+    @RolesAllowed({"ADMIN", "CUSTOMER"})
     public ResponseEntity<AddressResponse> updateAddress(
             @PathVariable long id,
+            @RequestParam long userId,
             @RequestBody @Valid AddressRequest request
     ) {
         try {
-            AddressResponse response = addressUseCase.UpdateAddress(id, request);
+            AddressResponse response = addressUseCase.UpdateAddress(id, userId, request);
             return ResponseEntity.ok(response);
         } catch (AddressNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        } catch (UnauthorizedAccessException e) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
     }
 }

@@ -21,7 +21,6 @@ import java.util.Objects;
 @RestController
 @RequestMapping("/orders")
 @AllArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173", allowedHeaders = "*")
 public class OrderController {
     private final OrderUseCase orderUseCase;
 

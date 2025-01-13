@@ -55,10 +55,14 @@ class OrderUseCaseImplTest {
         mockUser = new UserEntity();
         mockUser.setId(1L);
         mockUser.setName("John Doe");
+        when(userRepo.findById(1L)).thenReturn(Optional.of(mockUser));
+
 
         mockCategory = new CategoryEntity();
         mockCategory.setId(1L);
         mockCategory.setCategoryName("Appetizers");
+        when(categoryRepo.findById(1L)).thenReturn(Optional.of(mockCategory));
+
 
         mockItem = new ItemEntity();
         mockItem.setId(1L);
@@ -66,6 +70,8 @@ class OrderUseCaseImplTest {
         mockItem.setDescription("Delicious crispy spring rolls.");
         mockItem.setPrice(5.00);
         mockItem.setCategory(mockCategory);
+        when(itemRepo.findById(1L)).thenReturn(Optional.of(mockItem));
+
 
         mockOrderItem = OrderItemEntity.builder()
                 .id(1L)
@@ -107,64 +113,53 @@ class OrderUseCaseImplTest {
     }
 
 
-//    @Test
-//    void testCreateOrder_Success() {
-//        // Arrange
-//        // Manually set the ID and description for the mock Category (domain object)
-//        Category mockCategoryDomain = new Category();
-//        mockCategoryDomain.setCategoryId(mockCategory.getId());
-//        mockCategoryDomain.setCategoryName(mockCategory.getCategoryName());
-//
-//        // Manually set the ID and description for the mock Item (domain object)
-//        Item mockItemDomain = new Item();
-//        mockItemDomain.setItemId(mockItem.getId());
-//        mockItemDomain.setItemName(mockItem.getItemName());
-//        mockItemDomain.setPrice(mockItem.getPrice());
-//        mockItemDomain.setCategory(mockCategoryDomain);  // Setting the category
-//        mockItemDomain.setDescription("Delicious Spring Roll");  // Ensure description is set
-//
-//        // Create OrderItemRequest using the domain Item
-//        OrderItemRequest mockOrderItemRequest = new OrderItemRequest(mockItemDomain, 2, 10.00);
-//
-//        // Create OrderRequest with the mock data
-//        OrderRequest mockOrderRequest = new OrderRequest();
-//        mockOrderRequest.setUserId(mockUser.getId());
-//        mockOrderRequest.setTotalPrice(20.00);
-//        mockOrderRequest.setStatus(Status.PENDING);
-//        mockOrderRequest.setOrderDate(new Date());
-//        mockOrderRequest.setItems(Arrays.asList(mockOrderItemRequest));
-//
-//        // Mock the repository behavior
-//// Mock the repository behavior for saving OrderEntity
-//        when(orderRepo.save(any(OrderEntity.class))).thenAnswer(invocation -> {
-//            OrderEntity orderEntity = invocation.getArgument(0);
-//            if (orderEntity.getId() == null) {
-//                orderEntity.setId(1L);  // Manually set ID for persistence
-//            }
-//
-//            // Manually set the IDs for OrderItemEntity
-//            for (OrderItemEntity orderItem : orderEntity.getOrderItems()) {
-//                if (orderItem.getId() == null) {
-//                    orderItem.setId(1L);  // Simulate ID persistence for order items
-//                }
-//            }
-//
-//            return orderEntity;  // Return the modified order with the ID set
-//        });
-//
-//
-//        // Manually set ID for the OrderItemEntity to simulate it being persisted
-//        mockOrderItem.setId(1L); // Ensure the ID is not null
-//
-//        // Act
-//        OrderResponse orderResponse = orderUseCase.CreateOrder(mockOrderRequest);
-//
-//        // Assert
-//        assertNotNull(orderResponse);
-//        assertEquals(Status.PENDING, orderResponse.getStatus());
-//        assertEquals(BigDecimal.valueOf(20.00), orderResponse.getTotalPrice());
-//        verify(orderRepo, times(1)).save(any(OrderEntity.class));  // Verify interaction with orderRepo
-//    }
+    @Test
+    void testCreateOrder_Success() {
+        // Arrange
+        Category mockCategoryDomain = new Category();
+        mockCategoryDomain.setCategoryId(mockCategory.getId());
+        mockCategoryDomain.setCategoryName(mockCategory.getCategoryName());
+
+        Item mockItemDomain = new Item();
+        mockItemDomain.setItemId(mockItem.getId());
+        mockItemDomain.setItemName(mockItem.getItemName());
+        mockItemDomain.setPrice(mockItem.getPrice());
+        mockItemDomain.setCategory(mockCategoryDomain);
+        mockItemDomain.setDescription("Delicious Spring Roll");
+
+        OrderItemRequest mockOrderItemRequest = new OrderItemRequest(mockItemDomain, 2, 10.00);
+
+        OrderRequest mockOrderRequest = new OrderRequest();
+        mockOrderRequest.setUserId(mockUser.getId());
+        mockOrderRequest.setTotalPrice(20.00);
+        mockOrderRequest.setStatus(Status.PENDING);
+        mockOrderRequest.setOrderDate(new Date());
+        mockOrderRequest.setItems(Arrays.asList(mockOrderItemRequest));
+
+        when(orderRepo.save(any(OrderEntity.class))).thenAnswer(invocation -> {
+            OrderEntity orderEntity = invocation.getArgument(0);
+            if (orderEntity.getId() == null) {
+                orderEntity.setId(1L);
+            }
+
+            for (OrderItemEntity orderItem : orderEntity.getOrderItems()) {
+                if (orderItem.getId() == null) {
+                    orderItem.setId(1L);
+                }
+            }
+
+            return orderEntity;
+        });
+
+        // Act
+        OrderResponse orderResponse = orderUseCase.CreateOrder(mockOrderRequest);
+
+        // Assert
+        assertNotNull(orderResponse);
+        assertEquals(Status.PENDING, orderResponse.getStatus());
+        assertEquals(20.00, orderResponse.getTotalPrice());
+        verify(orderRepo, times(1)).save(any(OrderEntity.class));
+    }
 
 
 

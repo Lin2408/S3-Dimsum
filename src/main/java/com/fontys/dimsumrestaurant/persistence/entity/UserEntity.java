@@ -36,14 +36,12 @@ public class UserEntity {
     @Column(name = "phonenumber")
     private long phonenumber;
 
-    @ManyToOne
-    @JoinColumn(name = "address_id", referencedColumnName = "id", nullable = true)
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "address_id", referencedColumnName = "id", nullable = true) // Allows null values for the foreign key
     private AddressEntity addressEntity;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
     private Set<UserRoleEntity> userRoles;
-
-
-
 }
+

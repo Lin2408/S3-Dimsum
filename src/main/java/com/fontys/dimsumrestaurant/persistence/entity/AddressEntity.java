@@ -30,4 +30,7 @@ public class AddressEntity {
     @Column(name = "streetnumber")
     private long streetnumber;
 
+    @OneToOne(mappedBy = "addressEntity")
+    private UserEntity userEntity; // Inverse side of the one-to-one relationship with UserEntity
 }
+

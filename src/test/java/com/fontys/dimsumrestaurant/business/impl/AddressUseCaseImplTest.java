@@ -5,6 +5,7 @@ import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
 import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
 import com.fontys.dimsumrestaurant.persistence.AddressRepo;
 import com.fontys.dimsumrestaurant.persistence.entity.AddressEntity;
+import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -94,22 +95,28 @@ class AddressUseCaseImplTest {
 
     @Test
     public void testUpdateAddress_Success() {
+
         // Arrange
         long addressId = 1L;
+        long userId = 1001L;
         AddressRequest request = new AddressRequest("12345", "Updated City", "Updated Street", 2);
+
         AddressEntity existingAddress = AddressEntity.builder()
                 .id(addressId)
                 .postcode("12345")
                 .city("Old City")
                 .streetname("Old Street")
                 .streetnumber(1)
+                .userEntity(UserEntity.builder()
+                        .id(userId)
+                        .build())
                 .build();
 
         when(addressRepo.findById(addressId)).thenReturn(Optional.of(existingAddress));
         when(addressRepo.save(any(AddressEntity.class))).thenReturn(existingAddress);
 
         // Act
-        AddressResponse response = addressUseCase.UpdateAddress(addressId, request);
+        AddressResponse response = addressUseCase.UpdateAddress(addressId, userId, request);
 
         // Assert
         assertEquals("12345", response.getPostCode());
@@ -119,5 +126,6 @@ class AddressUseCaseImplTest {
         verify(addressRepo).findById(addressId);
         verify(addressRepo).save(existingAddress);
     }
+
 
 }

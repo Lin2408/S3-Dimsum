@@ -4,9 +4,11 @@ import com.fontys.dimsumrestaurant.business.AddressUseCase;
 import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
 import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
 import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
+import com.fontys.dimsumrestaurant.business.exception.UnauthorizedAccessException;
 import com.fontys.dimsumrestaurant.persistence.AddressRepo;
 import com.fontys.dimsumrestaurant.persistence.entity.AddressEntity;
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -46,20 +48,29 @@ public class AddressUseCaseImpl implements AddressUseCase {
     }
 
     @Override
-    public AddressResponse UpdateAddress(long id, AddressRequest request) {
-        Optional<AddressEntity> addressOptional = addressRepo.findById(id);
+    public AddressResponse UpdateAddress(long addressId, long userId, AddressRequest request) {
+        Optional<AddressEntity> addressOptional = addressRepo.findById(addressId);
 
-        return addressOptional.map(addressEntity -> {
+        if (addressOptional.isPresent()) {
+            AddressEntity addressEntity = addressOptional.get();
+
+            if (addressEntity.getUserEntity().getId() != userId) {
+                throw new UnauthorizedAccessException("You are not authorized to update this address.");
+            }
+
             addressEntity.setPostcode(request.getPostCode());
             addressEntity.setCity(request.getCity());
             addressEntity.setStreetname(request.getStreetName());
             addressEntity.setStreetnumber(request.getStreetNumber());
 
             addressRepo.save(addressEntity);
-
             return AddressConverter.convert(addressEntity);
-        }).orElseThrow(() -> new AddressNotFoundException("Address not found with ID: " + id));
+        } else {
+            throw new AddressNotFoundException("Address not found with ID: " + addressId);
+        }
     }
+
+
 
 
 

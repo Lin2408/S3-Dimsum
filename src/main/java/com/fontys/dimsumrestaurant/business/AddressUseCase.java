@@ -3,7 +3,7 @@ package com.fontys.dimsumrestaurant.business;
 import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
 import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
 
-public interface AddressUseCase {
+public interface  AddressUseCase {
 
     //create address
     AddressResponse CreateAddress(AddressRequest request);
@@ -12,5 +12,5 @@ public interface AddressUseCase {
 
     AddressResponse GetAddressByID(long id);
 
-    AddressResponse UpdateAddress(long id,AddressRequest request);
+    AddressResponse UpdateAddress(long id, long userId, AddressRequest request);
 }
