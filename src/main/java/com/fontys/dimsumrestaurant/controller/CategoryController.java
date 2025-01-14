@@ -3,8 +3,6 @@ package com.fontys.dimsumrestaurant.controller;
 import com.fontys.dimsumrestaurant.business.CategoryUseCase;
 import com.fontys.dimsumrestaurant.business.DTO.CategoryResponse;
 import com.fontys.dimsumrestaurant.business.DTO.CategoryRequest;
-import com.fontys.dimsumrestaurant.business.DTO.ItemRequest;
-import com.fontys.dimsumrestaurant.business.DTO.ItemResponse;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;

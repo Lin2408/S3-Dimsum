@@ -131,4 +131,14 @@ public class OrderUseCaseImpl implements OrderUseCase {
 
         return orderRepo.getTotalSalesInDateRange(lastThreeMonthsStartDate, lastThreeMonthsEndDate);
     }
+
+    @Override
+    public BigDecimal getTotalSalesByUserId(long userId) {
+        return orderRepo.getTotalSalesByUserId(userId);
+    }
+
+    @Override
+    public BigDecimal getAverageOrderValue() {
+        return orderRepo.getAverageOrderValue();
+    }
 }

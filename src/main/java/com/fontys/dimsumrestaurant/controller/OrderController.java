@@ -57,4 +57,21 @@ public class OrderController {
         BigDecimal totalSales = orderUseCase.getTotalSalesInLastThreeMonths();
         return ResponseEntity.ok(totalSales);
     }
+
+    @GetMapping("/totalSales/{userId}")
+    @RolesAllowed({"ADMIN"})
+    public ResponseEntity<BigDecimal> getTotalSalesForUser(@PathVariable long userId) {
+        BigDecimal totalSales = orderUseCase.getTotalSalesByUserId(userId);
+        return ResponseEntity.ok(totalSales);
+    }
+
+
+
+
+    @GetMapping("/averageOrderValue")
+    @RolesAllowed({"ADMIN"})
+    public ResponseEntity<BigDecimal> getAverageOrderValue() {
+        BigDecimal averageOrderValue = orderUseCase.getAverageOrderValue();
+        return ResponseEntity.ok(averageOrderValue);
+    }
 }

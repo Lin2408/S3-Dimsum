@@ -15,6 +15,11 @@ public interface OrderRepo extends JpaRepository<OrderEntity, Long> {
     @Query("SELECT SUM(o.totalPrice) FROM OrderEntity o WHERE o.orderDate >= :startDate AND o.orderDate <= :endDate")
     BigDecimal getTotalSalesInDateRange(@Param("startDate") Date startDate, @Param("endDate") Date endDate);
 
+    @Query("SELECT SUM(o.totalPrice) FROM OrderEntity o WHERE o.user.id = :userId")
+    BigDecimal getTotalSalesByUserId(@Param("userId") long userId);
+
+    @Query("SELECT AVG(o.totalPrice) FROM OrderEntity o")
+    BigDecimal getAverageOrderValue();
 
 
 }

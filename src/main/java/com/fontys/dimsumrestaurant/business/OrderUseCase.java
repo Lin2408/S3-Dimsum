@@ -18,5 +18,9 @@ public interface OrderUseCase {
 
     BigDecimal getTotalSalesInLastThreeMonths();
 
+    BigDecimal getTotalSalesByUserId(long userId);
+
+    BigDecimal getAverageOrderValue();
+
 
 }

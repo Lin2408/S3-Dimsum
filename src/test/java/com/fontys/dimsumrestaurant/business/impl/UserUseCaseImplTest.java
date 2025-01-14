@@ -2,6 +2,7 @@ package com.fontys.dimsumrestaurant.business.impl;
 
 import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
 import com.fontys.dimsumrestaurant.business.DTO.UserRequest;
+import com.fontys.dimsumrestaurant.business.exception.BadRequestException;
 import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
 import com.fontys.dimsumrestaurant.persistence.UserRepo;
 import com.fontys.dimsumrestaurant.persistence.AddressRepo;
@@ -42,7 +43,6 @@ class UserUseCaseImplTest {
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        // Initialize test data
         addressEntity = new AddressEntity();
         addressEntity.setId(1L);
         addressEntity.setStreetname("Sample Street");
@@ -138,5 +138,15 @@ class UserUseCaseImplTest {
         UserNotFoundException exception = assertThrows(UserNotFoundException.class, () -> userUseCase.GetUserByID(1L));
 
         assertEquals("404 NOT_FOUND \"User not found with ID: 1\"", exception.getMessage());
+    }
+
+    @Test
+    void testGetAllUser_ShouldThrowBadRequestException() {
+        // Arrange
+        when(userRepo.findAll()).thenThrow(new BadRequestException("Request fail"));
+
+        // Act & Assert
+        BadRequestException exception = assertThrows(BadRequestException.class, () -> userUseCase.getAllUser());
+        assertEquals("400 BAD_REQUEST \"Request fail\"", exception.getMessage());
     }
 }

@@ -262,4 +262,77 @@ class OrderUseCaseImplTest {
         assertEquals(expectedTotalSales, actualTotalSales);
     }
 
+
+    @Test
+    void testGetTotalSalesByUserId_Success() {
+        // Arrange
+        long userId = 1L;
+        BigDecimal expectedTotalSales = BigDecimal.valueOf(100.00);
+
+        // Mock the behavior of orderRepo
+        when(orderRepo.getTotalSalesByUserId(userId)).thenReturn(expectedTotalSales);
+
+        // Act
+        BigDecimal actualTotalSales = orderUseCase.getTotalSalesByUserId(userId);
+
+        // Assert
+        assertNotNull(actualTotalSales);
+        assertEquals(expectedTotalSales, actualTotalSales);
+
+        // Verify the method in orderRepo is called once with the correct userId
+        verify(orderRepo, times(1)).getTotalSalesByUserId(userId);
+    }
+
+    @Test
+    void testGetTotalSalesByUserId_Failure() {
+        // Arrange
+        long userId = 1L;
+        when(orderRepo.getTotalSalesByUserId(userId)).thenReturn(BigDecimal.ZERO);
+
+        // Act
+        BigDecimal actualTotalSales = orderUseCase.getTotalSalesByUserId(userId);
+
+        // Assert
+        assertNotNull(actualTotalSales);
+        assertEquals(BigDecimal.ZERO, actualTotalSales);
+
+        // Verify the method in orderRepo is called once with the correct userId
+        verify(orderRepo, times(1)).getTotalSalesByUserId(userId);
+    }
+
+    @Test
+    void testGetAverageOrderValue_Success() {
+        // Arrange
+        BigDecimal expectedAverageOrderValue = BigDecimal.valueOf(25.00);
+
+        // Mock the behavior of orderRepo
+        when(orderRepo.getAverageOrderValue()).thenReturn(expectedAverageOrderValue);
+
+        // Act
+        BigDecimal actualAverageOrderValue = orderUseCase.getAverageOrderValue();
+
+        // Assert
+        assertNotNull(actualAverageOrderValue);
+        assertEquals(expectedAverageOrderValue, actualAverageOrderValue);
+
+        // Verify the method in orderRepo is called once
+        verify(orderRepo, times(1)).getAverageOrderValue();
+    }
+
+    @Test
+    void testGetAverageOrderValue_Failure() {
+        // Arrange
+        when(orderRepo.getAverageOrderValue()).thenReturn(BigDecimal.ZERO);
+
+        // Act
+        BigDecimal actualAverageOrderValue = orderUseCase.getAverageOrderValue();
+
+        // Assert
+        assertNotNull(actualAverageOrderValue);
+        assertEquals(BigDecimal.ZERO, actualAverageOrderValue);
+
+        // Verify the method in orderRepo is called once
+        verify(orderRepo, times(1)).getAverageOrderValue();
+    }
+
 }

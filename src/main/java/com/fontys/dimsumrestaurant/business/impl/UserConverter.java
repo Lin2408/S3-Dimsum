@@ -18,6 +18,7 @@ import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
 public class UserConverter {
     public static UserResponse convert(UserEntity user){
         return UserResponse.builder()
+                .userId(user.getId())
                 .userName(user.getName())
                 .email(user.getEmail())
                 .phoneNumber(user.getPhonenumber())

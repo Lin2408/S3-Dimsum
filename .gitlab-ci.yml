@@ -28,14 +28,6 @@ sonar:
     - ./gradlew jacocoTestReport sonar
 
 
-#deploy:
-#  stage: deploy
-#  script:
-#    - ./gradlew assemble
-#    - docker build -t dim-sum-restaurant-backend:latest .
-#    - if (docker ps -q -f name=dim-sum-restaurant-backend) { docker stop dim-sum-restaurant-backend; docker rm dim-sum-restaurant-backend }
-#    - docker run -d -p 8090:8080 --net=docker_demo_network_staging --env spring_profiles_active=staging --name=dim-sum-restaurant-backend dim-sum-restaurant-backend:latest
-
 deploy:
   stage: deploy
   script:
@@ -45,9 +37,5 @@ deploy:
     - docker rm --force dim-sum-restaurant-backend || true
     - docker stop dim-sum-restaurant-backend; docker rm --force dim-sum-restaurant-backend;
     - docker run -d -p 8090:8080 --net=docker_demo_network_staging --env spring_profiles_active=staging --name=dim-sum-restaurant-backend dim-sum-restaurant-backend:latest
-#    - docker stop docker_demo_db_staging || true
-#    - docker rm --force docker_demo_db_staging || true
-#    - docker stop docker_demo_db_staging; docker rm --force docker_demo_db_staging;
-#    - docker run --net docker_demo_network_staging --name docker_demo_db_staging -e MYSQL_DATABASE=docker_demo_db -e MYSQL_ROOT_PASSWORD=my-secret-pw-staging -p 3390:3306 -d mysql
 
 

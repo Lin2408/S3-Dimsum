@@ -3,6 +3,7 @@ package com.fontys.dimsumrestaurant.business.impl;
 import com.fontys.dimsumrestaurant.business.DTO.AddressRequest;
 import com.fontys.dimsumrestaurant.business.DTO.AddressResponse;
 import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
+import com.fontys.dimsumrestaurant.business.exception.UnauthorizedAccessException;
 import com.fontys.dimsumrestaurant.persistence.AddressRepo;
 import com.fontys.dimsumrestaurant.persistence.entity.AddressEntity;
 import com.fontys.dimsumrestaurant.persistence.entity.UserEntity;
@@ -126,6 +127,51 @@ class AddressUseCaseImplTest {
         verify(addressRepo).findById(addressId);
         verify(addressRepo).save(existingAddress);
     }
+
+
+    @Test
+    public void testUpdateAddress_ShouldThrowUnauthorizedAccessException() {
+        // Arrange
+        long addressId = 1L;
+        long userId = 1001L;
+        AddressRequest request = new AddressRequest("12345", "Updated City", "Updated Street", 2);
+
+        AddressEntity existingAddress = AddressEntity.builder()
+                .id(addressId)
+                .postcode("12345")
+                .city("Old City")
+                .streetname("Old Street")
+                .streetnumber(1)
+                .userEntity(UserEntity.builder()
+                        .id(9999L)
+                        .build())
+                .build();
+
+        when(addressRepo.findById(addressId)).thenReturn(Optional.of(existingAddress));
+
+        // Act & Assert
+        UnauthorizedAccessException exception = assertThrows(UnauthorizedAccessException.class, () ->
+                addressUseCase.UpdateAddress(addressId, userId, request)
+        );
+        assertEquals("You are not authorized to update this address.", exception.getMessage());
+    }
+
+    @Test
+    public void testUpdateAddress_ShouldThrowAddressNotFoundException() {
+        // Arrange
+        long addressId = 1L;
+        long userId = 1001L;
+        AddressRequest request = new AddressRequest("12345", "Updated City", "Updated Street", 2);
+
+        when(addressRepo.findById(addressId)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        AddressNotFoundException exception = assertThrows(AddressNotFoundException.class, () ->
+                addressUseCase.UpdateAddress(addressId, userId, request)
+        );
+        assertEquals("404 NOT_FOUND \"Address not found with ID: 1\"", exception.getMessage());
+    }
+
 
 
 }
