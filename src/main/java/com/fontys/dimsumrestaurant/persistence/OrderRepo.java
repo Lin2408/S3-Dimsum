@@ -21,5 +21,15 @@ public interface OrderRepo extends JpaRepository<OrderEntity, Long> {
     @Query("SELECT AVG(o.totalPrice) FROM OrderEntity o")
     BigDecimal getAverageOrderValue();
 
+    @Query("SELECT o.user.id, SUM(oi.subtotalPrice) " +
+            "FROM OrderEntity o " +
+            "JOIN o.orderItems oi " +
+            "JOIN oi.item i " +
+            "JOIN i.category c " +
+            "WHERE c.id = :categoryId " +
+            "GROUP BY o.user.id")
+    List<Object[]> getTotalOrderAmountPerUserByCategory(@Param("categoryId") long categoryId);
+
+
 
 }

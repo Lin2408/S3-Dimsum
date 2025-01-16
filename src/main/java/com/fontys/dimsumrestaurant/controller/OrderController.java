@@ -74,4 +74,13 @@ public class OrderController {
         BigDecimal averageOrderValue = orderUseCase.getAverageOrderValue();
         return ResponseEntity.ok(averageOrderValue);
     }
+
+    @GetMapping("/totalOrderAmountPerUser/{categoryId}")
+    @RolesAllowed({"ADMIN"})
+    public ResponseEntity<List<Object[]>> getTotalOrderAmountPerUserByCategory(@PathVariable long categoryId) {
+        List<Object[]> totalOrderAmounts = orderUseCase.getTotalOrderAmountPerUserByCategory(categoryId);
+        return ResponseEntity.ok(totalOrderAmounts);
+    }
+
+
 }

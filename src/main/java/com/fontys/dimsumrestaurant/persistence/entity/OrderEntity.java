@@ -28,7 +28,7 @@ public class OrderEntity {
     private UserEntity user;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<OrderItemEntity> orderItems; // Cascade save for associated order items
+    private List<OrderItemEntity> orderItems;
 
     @Column(name = "total_price")
     private double totalPrice;

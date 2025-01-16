@@ -22,5 +22,6 @@ public interface OrderUseCase {
 
     BigDecimal getAverageOrderValue();
 
+    List<Object[]> getTotalOrderAmountPerUserByCategory(long categoryId);
 
 }

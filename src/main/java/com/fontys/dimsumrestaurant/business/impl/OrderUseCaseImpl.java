@@ -141,4 +141,10 @@ public class OrderUseCaseImpl implements OrderUseCase {
     public BigDecimal getAverageOrderValue() {
         return orderRepo.getAverageOrderValue();
     }
+
+    @Override
+    public List<Object[]> getTotalOrderAmountPerUserByCategory(long categoryId) {
+        return orderRepo.getTotalOrderAmountPerUserByCategory(categoryId);
+    }
+
 }

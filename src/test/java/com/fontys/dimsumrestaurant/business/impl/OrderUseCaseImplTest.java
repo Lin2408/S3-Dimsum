@@ -335,4 +335,26 @@ class OrderUseCaseImplTest {
         verify(orderRepo, times(1)).getAverageOrderValue();
     }
 
+    @Test
+    void testGetTotalOrderAmountPerUserByCategory_Success() {
+        // Arrange
+        long categoryId = 1L;
+
+        List<Object[]> mockResult = new ArrayList<>();
+        Object[] mockRow = new Object[]{mockUser, BigDecimal.valueOf(50.00)};
+        mockResult.add(mockRow);
+
+        when(orderRepo.getTotalOrderAmountPerUserByCategory(categoryId)).thenReturn(mockResult);
+
+        // Act
+        List<Object[]> result = orderUseCase.getTotalOrderAmountPerUserByCategory(categoryId);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(mockUser, result.get(0)[0]);
+        assertEquals(BigDecimal.valueOf(50.00), result.get(0)[1]);
+
+        verify(orderRepo, times(1)).getTotalOrderAmountPerUserByCategory(categoryId);
+    }
 }
