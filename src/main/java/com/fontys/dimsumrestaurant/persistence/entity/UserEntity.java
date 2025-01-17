@@ -37,7 +37,7 @@ public class UserEntity {
     private long phonenumber;
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "address_id", referencedColumnName = "id", nullable = true) // Allows null values for the foreign key
+    @JoinColumn(name = "address_id", referencedColumnName = "id", nullable = true)
     private AddressEntity addressEntity;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)

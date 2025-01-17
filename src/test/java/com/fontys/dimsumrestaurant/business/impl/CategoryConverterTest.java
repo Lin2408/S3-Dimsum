@@ -17,7 +17,6 @@ class CategoryConverterTest {
         categoryEntity.setId(10L);
         categoryEntity.setCategoryName("Appetizers");
 
-        // Ensure category is properly set for each item
         ItemEntity item1 = new ItemEntity();
         item1.setId(1L);
         item1.setItemName("Spring Rolls");
@@ -32,7 +31,6 @@ class CategoryConverterTest {
         item2.setPrice(6.75);
         item2.setCategory(categoryEntity);
 
-        // Add items to the category
         categoryEntity.setItems(List.of(item1, item2));
 
         // Act

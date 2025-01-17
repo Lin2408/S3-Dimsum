@@ -3,6 +3,7 @@ package com.fontys.dimsumrestaurant.business.impl;
 import com.fontys.dimsumrestaurant.business.UserUseCase;
 import com.fontys.dimsumrestaurant.business.exception.BadRequestException;
 import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
+import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
 import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
 import com.fontys.dimsumrestaurant.business.DTO.UserRequest;
 import com.fontys.dimsumrestaurant.persistence.AddressRepo;
@@ -76,7 +77,7 @@ public class UserUseCaseImpl implements UserUseCase {
                 .password(encodedPassword)
                 .name(request.getUserName())
                 .phonenumber(request.getPhoneNumber())
-                .addressEntity(addressEntity)  // Can be null if no addressID is provided
+                .addressEntity(addressEntity)
                 .build();
 
         return entity;
@@ -104,4 +105,18 @@ public class UserUseCaseImpl implements UserUseCase {
             throw new BadRequestException("Request fail");
         }
     }
+
+    @Override
+    public void updateUserAddress(long userId, long addressId) {
+        UserEntity user = userRepo.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
+
+        AddressEntity address = addressRepo.findById(addressId)
+                .orElseThrow(() -> new AddressNotFoundException("Address not found"));
+
+        user.setAddressEntity(address);
+        userRepo.save(user);
+    }
+
+
 }

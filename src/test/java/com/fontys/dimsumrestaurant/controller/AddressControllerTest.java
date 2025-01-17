@@ -179,17 +179,4 @@ class AddressControllerTest {
         verify(addressUseCaseMock).UpdateAddress(anyLong(), anyLong(), any(AddressRequest.class));
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

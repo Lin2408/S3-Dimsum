@@ -23,7 +23,6 @@ class OrderConverterTest {
 
     @Test
     void testConvert() {
-        // Create and initialize AddressEntity
         AddressEntity addressEntity = new AddressEntity();
         addressEntity.setId(1L);
         addressEntity.setPostcode("1234AB");
@@ -31,7 +30,6 @@ class OrderConverterTest {
         addressEntity.setStreetname("Main Street");
         addressEntity.setStreetnumber(42);
 
-        // Create and initialize UserEntity
         UserEntity userEntity = new UserEntity();
         userEntity.setId(1L);
         userEntity.setName("JohnDoe");
@@ -39,7 +37,6 @@ class OrderConverterTest {
         userEntity.setPhonenumber(1234567890);
         userEntity.setAddressEntity(addressEntity);
 
-        // Create and initialize CategoryEntity
         CategoryEntity categoryEntity = new CategoryEntity();
         categoryEntity.setId(1L);
         categoryEntity.setCategoryName("Dim Sum");
@@ -57,31 +54,28 @@ class OrderConverterTest {
         item2.setPrice(15.0);
         item2.setCategory(categoryEntity);
 
-        // Create and initialize OrderItemEntities
         OrderItemEntity orderItem1 = new OrderItemEntity();
-        orderItem1.setId(1L); // Set the id for orderItem1
+        orderItem1.setId(1L);
         orderItem1.setQuantity(2);
         orderItem1.setSubtotalPrice(20.0);
-        orderItem1.setItem(item1); // Associate with item1
+        orderItem1.setItem(item1);
 
         OrderItemEntity orderItem2 = new OrderItemEntity();
-        orderItem2.setId(2L); // Set the id for orderItem2
+        orderItem2.setId(2L);
         orderItem2.setQuantity(3);
         orderItem2.setSubtotalPrice(45.0);
-        orderItem2.setItem(item2); // Associate with item2
+        orderItem2.setItem(item2);
 
         List<OrderItemEntity> orderItems = Arrays.asList(orderItem1, orderItem2);
 
-        // Create and initialize OrderEntity
         OrderEntity orderEntity = new OrderEntity();
         orderEntity.setId(1L);
         orderEntity.setUser(userEntity);
         orderEntity.setOrderItems(orderItems);
         orderEntity.setTotalPrice(65.0);
         orderEntity.setStatus(Status.DELIVERED);
-        orderEntity.setOrderDate(new Date()); // Use java.util.Date
+        orderEntity.setOrderDate(new Date());
 
-        // Call the convert method from OrderConverter
         OrderResponse response = OrderConverter.convert(orderEntity);
 
         // Assertions
@@ -99,7 +93,6 @@ class OrderConverterTest {
         assertNotNull(response.getItems());
         assertEquals(2, response.getItems().size());
 
-        // Assert that each item in the response has expected values
         OrderItemResponse itemResponse1 = response.getItems().get(0);
         assertNotNull(itemResponse1);
         assertEquals(1L, itemResponse1.getOrderitemID());

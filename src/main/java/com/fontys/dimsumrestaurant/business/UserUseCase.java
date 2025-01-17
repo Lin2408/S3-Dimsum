@@ -15,7 +15,7 @@ public interface UserUseCase {
 
     UserResponse GetUserByID(long id);
 
-//    UserResponse updateUserAddressId(long userid, long addressid);
+    void updateUserAddress(long userId, long addressId);
 
 
 }

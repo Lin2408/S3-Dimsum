@@ -19,10 +19,10 @@ public class AddressController {
     private final AddressUseCase addressUseCase;
 
 
-    @PostMapping()
-    public ResponseEntity<AddressResponse> createAddress(@RequestBody @Valid AddressRequest request) {
-        AddressResponse response = addressUseCase.CreateAddress(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    @PostMapping
+    public ResponseEntity<AddressResponse> createAddress(@RequestBody AddressRequest addressRequest) {
+        AddressResponse addressResponse = addressUseCase.CreateAddress(addressRequest);
+        return new ResponseEntity<>(addressResponse, HttpStatus.CREATED);
     }
 
     @DeleteMapping("{id}")

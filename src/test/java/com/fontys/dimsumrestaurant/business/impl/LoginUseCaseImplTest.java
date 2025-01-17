@@ -22,7 +22,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class)  // Ensure Mockito is used
+@ExtendWith(MockitoExtension.class)
 class LoginUseCaseImplTest {
 
     @Mock
@@ -84,11 +84,9 @@ class LoginUseCaseImplTest {
                 .build();
         userEntity.setUserRoles(Set.of(userRoleEntity));
 
-        // Mock behavior
         when(userRepository.findByName("username")).thenReturn(userEntity);
         when(passwordEncoder.matches("password", "encodedPassword")).thenReturn(true);
 
-        // Mock token generation
         String expectedToken = "mockedAccessToken";
         when(accessTokenEncoder.encode(any(AccessTokenImpl.class))).thenReturn(expectedToken);
 

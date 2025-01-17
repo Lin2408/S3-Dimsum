@@ -17,7 +17,7 @@ public class NotificationsController {
 
     @PostMapping
     public ResponseEntity<Void> sendNotificationToUsers(@RequestBody NotificationMessage message) {
-        String userId = "4"; // Replace with the actual user ID or get dynamically
+        String userId = "4";
         messagingTemplate.convertAndSend("/user/" + userId + "/queue/notifications", message);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

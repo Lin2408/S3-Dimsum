@@ -2,6 +2,7 @@ package com.fontys.dimsumrestaurant.business.impl;
 
 import com.fontys.dimsumrestaurant.business.DTO.UserResponse;
 import com.fontys.dimsumrestaurant.business.DTO.UserRequest;
+import com.fontys.dimsumrestaurant.business.exception.AddressNotFoundException;
 import com.fontys.dimsumrestaurant.business.exception.BadRequestException;
 import com.fontys.dimsumrestaurant.business.exception.UserNotFoundException;
 import com.fontys.dimsumrestaurant.persistence.UserRepo;
@@ -148,5 +149,46 @@ class UserUseCaseImplTest {
         // Act & Assert
         BadRequestException exception = assertThrows(BadRequestException.class, () -> userUseCase.getAllUser());
         assertEquals("400 BAD_REQUEST \"Request fail\"", exception.getMessage());
+    }
+
+    @Test
+    void testUpdateUserAddress_Success() {
+        // Arrange
+        when(userRepo.findById(1L)).thenReturn(Optional.of(userEntity));
+        when(addressRepo.findById(1L)).thenReturn(Optional.of(addressEntity));
+
+        // Act
+        userUseCase.updateUserAddress(1L, 1L);
+
+        // Assert
+        verify(userRepo, times(1)).findById(1L);
+        verify(addressRepo, times(1)).findById(1L);
+        verify(userRepo, times(1)).save(userEntity);
+        assertEquals(addressEntity, userEntity.getAddressEntity());
+    }
+
+    @Test
+    void testUpdateUserAddress_UserNotFound() {
+        // Arrange
+        when(userRepo.findById(1L)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(UserNotFoundException.class, () -> userUseCase.updateUserAddress(1L, 1L));
+        verify(userRepo, times(1)).findById(1L);
+        verify(addressRepo, never()).findById(anyLong());
+        verify(userRepo, never()).save(any(UserEntity.class));
+    }
+
+    @Test
+    void testUpdateUserAddress_AddressNotFound() {
+        // Arrange
+        when(userRepo.findById(1L)).thenReturn(Optional.of(userEntity));
+        when(addressRepo.findById(1L)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(AddressNotFoundException.class, () -> userUseCase.updateUserAddress(1L, 1L));
+        verify(userRepo, times(1)).findById(1L);
+        verify(addressRepo, times(1)).findById(1L);
+        verify(userRepo, never()).save(any(UserEntity.class));
     }
 }
